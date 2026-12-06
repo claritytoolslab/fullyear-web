@@ -1,7 +1,7 @@
 // Service worker: app shell available offline. Same-origin files are served
 // network-first (so updates show up right away) with the cache as fallback.
 // Google API and sign-in requests are never cached.
-const CACHE = 'fullyear-v3';
+const CACHE = 'fullyear-v4';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/config.js', 'js/dates.js', 'js/demo.js', 'js/google.js', 'js/quickadd.js',

@@ -11,8 +11,10 @@ export function renderYear(ctx) {
     const dim = daysInMonth(year, m);
     const first = `${year}-${pad(m + 1)}-01`;
     const last = `${year}-${pad(m + 1)}-${pad(dim)}`;
+    // Like the app's Year view: only all-day events, so daily timed routines
+    // don't bury holidays and trips.
     const items = ctx.events
-      .filter((e) => e.start <= last && e.end >= first)
+      .filter((e) => e.allDay && e.start <= last && e.end >= first)
       .map((e) => ({ e, s: e.start < first ? 1 : Number(e.start.slice(8)), t: e.end > last ? dim : Number(e.end.slice(8)) }))
       .sort(byStartThenLength);
     const lanes = Math.max(2, packLanes(items));
