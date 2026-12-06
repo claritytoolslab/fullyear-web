@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FullYear</title>
+  <meta name="description" content="See your whole year on one screen. A year planner for Google Calendar.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FullYear">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="28" height="28">
+      <span>FullYear</span>
+    </div>
+    <nav class="views" aria-label="View">
+      <button type="button" data-view="year">Year</button>
+      <button type="button" data-view="month">Month</button>
+      <button type="button" data-view="week">Week</button>
+      <button type="button" data-view="day">Day</button>
+    </nav>
+    <div class="actions">
+      <span id="sync" class="sync" hidden>Syncing…</span>
+      <button type="button" id="calendarsBtn" class="pill">Calendars</button>
+      <button type="button" id="accountBtn" class="pill accent">Connect Google Calendar</button>
+    </div>
+  </header>
+
+  <div class="periodbar">
+    <button type="button" id="prevBtn" class="iconbtn" aria-label="Previous">‹</button>
+    <div class="period">
+      <h1 id="periodTitle">2026</h1>
+      <span id="periodSub" class="sub"></span>
+    </div>
+    <button type="button" id="nextBtn" class="iconbtn" aria-label="Next">›</button>
+    <button type="button" id="todayBtn" class="pill small">Today</button>
+  </div>
+
+  <div id="banner" class="banner" hidden>
+    <span id="bannerText"></span>
+    <button type="button" id="bannerBtn" class="pill accent small">Connect</button>
+    <button type="button" id="bannerClose" class="iconbtn small" aria-label="Dismiss">×</button>
+  </div>
+
+  <main id="viewport" class="viewport" aria-live="polite"></main>
+
+  <form id="quickAdd" class="quickadd" autocomplete="off">
+    <span class="qa-plus" aria-hidden="true">+</span>
+    <input id="qaInput" type="text" enterkeyhint="done"
+           placeholder="Add event… “Dentist Fri 9am”" aria-label="Quick add event">
+    <span id="qaPreview" class="qa-preview" hidden></span>
+    <button type="button" id="qaMore" class="iconbtn small" title="More options (⇧↩)" aria-label="More options">⋯</button>
+    <kbd class="qa-kbd">⌘K</kbd>
+  </form>
+
+  <div id="calendarsPanel" class="popover" hidden>
+    <h3>Calendars</h3>
+    <div id="calendarsList"></div>
+  </div>
+
+  <dialog id="eventDialog" class="sheet">
+    <form id="eventForm" novalidate>
+      <h2>New event</h2>
+      <input name="title" class="title-input" placeholder="Title" aria-label="Title">
+      <label class="check"><input type="checkbox" name="allDay"> All-day</label>
+      <div class="when">
+        <label>Starts <input type="date" name="startDate"></label>
+        <label class="time">Time <input type="time" name="startTime" step="300"></label>
+        <label>Ends <input type="date" name="endDate"></label>
+        <label class="time">Time <input type="time" name="endTime" step="300"></label>
+      </div>
+      <label class="field">Calendar <select name="calendar"></select></label>
+      <p id="formError" class="error" hidden></p>
+      <div class="buttons">
+        <button type="button" id="cancelBtn" class="pill">Cancel</button>
+        <button type="submit" class="pill accent">Add event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="sheet">
+    <div class="detail-head"><span id="dDot" class="dot"></span><h2 id="dTitle"></h2></div>
+    <p id="dWhen"></p>
+    <p id="dCal" class="muted"></p>
+    <div class="buttons">
+      <a id="dOpen" class="pill" target="_blank" rel="noopener">Open in Google Calendar</a>
+      <button type="button" id="dDelete" class="pill danger">Delete</button>
+      <button type="button" id="dClose" class="pill">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="setupDialog" class="sheet">
+    <h2>Google sign-in isn’t set up yet</h2>
+    <p>Add your Google OAuth client ID to <code>js/config.js</code>. The steps are in the README.</p>
+    <div class="buttons"><button type="button" id="setupClose" class="pill">OK</button></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
