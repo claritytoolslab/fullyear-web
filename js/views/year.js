@@ -17,11 +17,12 @@ export function renderYear(ctx) {
       .filter((e) => e.allDay && e.start <= last && e.end >= first)
       .map((e) => ({ e, s: e.start < first ? 1 : Number(e.start.slice(8)), t: e.end > last ? dim : Number(e.end.slice(8)) }))
       .sort(byStartThenLength);
-    const lanes = Math.max(2, packLanes(items));
+    const lanes = Math.max(1, packLanes(items));
 
     const row = el('section', 'ymonth');
     row.dataset.month = String(m);
-    row.style.gridTemplateRows = `var(--y-head) repeat(${lanes}, var(--y-lane)) var(--y-pad)`;
+    row.dataset.lanes = String(lanes);
+    row.style.gridTemplateRows = `var(--y-head) repeat(${lanes}, var(--y-lane)) minmax(var(--y-pad), 1fr)`;
 
     const label = el('button', 'ylabel', MON[m].toUpperCase());
     label.type = 'button';
@@ -69,4 +70,22 @@ export function scrollYearToToday(container, today) {
   const month = cell.closest('.ymonth');
   const top = month.offsetTop - container.clientHeight / 3;
   container.scrollTo({ top: Math.max(0, top), left: Math.max(0, cell.offsetLeft - container.clientWidth / 2) });
+}
+
+/**
+ * Size lanes so all 12 months fit the window height (like the app), within
+ * readable limits; past the minimum the view scrolls.
+ */
+export function fitYear(container) {
+  const root = container.querySelector('.yearview');
+  if (!root) return;
+  const rows = [...root.querySelectorAll('.ymonth')];
+  const lanes = rows.reduce((n, r) => n + Number(r.dataset.lanes || 1), 0);
+  const head = 20, pad = 4, bottom = 72; // bottom = room for the quick-add bar
+  const avail = container.clientHeight - bottom - rows.length; // 1px borders
+  const lane = Math.max(15, Math.min(26, Math.floor((avail - rows.length * (head + pad)) / lanes)));
+  root.style.setProperty('--y-head', `${head}px`);
+  root.style.setProperty('--y-pad', `${pad}px`);
+  root.style.setProperty('--y-lane', `${lane}px`);
+  root.style.setProperty('--y-font', `${Math.max(10, Math.min(13, lane - 6))}px`);
 }

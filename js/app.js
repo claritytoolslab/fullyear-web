@@ -5,7 +5,7 @@ import {
   ymd, parseYMD, addDays, startOfWeek, isoWeek, MON, MON_LONG, WD_LONG,
   describeWhen, todayYMD, minutesOf, hhmm, addDaysYMD,
 } from './dates.js';
-import { renderYear, scrollYearToToday } from './views/year.js';
+import { renderYear, scrollYearToToday, fitYear } from './views/year.js';
 import { renderMonth } from './views/month.js';
 import { renderTimeline, weekDays, scrollTimeline } from './views/timeline.js';
 
@@ -168,6 +168,7 @@ function render({ reset = false } = {}) {
     node = renderTimeline(ctx, days);
   }
   vp.replaceChildren(node);
+  if (state.view === 'year') fitYear(vp);
   vp.dataset.view = state.view;
   vp.dataset.period = periodKey();
 
@@ -569,6 +570,11 @@ function bindUI() {
       updateAccount();
       ensureData();
     }
+  });
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (state.view === 'year') fitYear($('#viewport')); }, 100);
   });
   window.addEventListener('online', () => { state.fresh.clear(); ensureData(); });
   // Keep "today" and the now-line current.

@@ -118,7 +118,10 @@ h1, h2, h3 { margin: 0; }
 .viewport[data-view="week"], .viewport[data-view="day"] { overflow-y: hidden; }
 
 /* ---------- year ---------- */
-.yearview { padding: 0 8px 96px 0; min-width: calc(var(--y-label) + 31 * var(--y-cell)); }
+.yearview {
+  display: grid; grid-template-rows: repeat(12, minmax(min-content, 1fr));
+  height: 100%; padding: 0 8px 72px 0; min-width: calc(var(--y-label) + 31 * var(--y-cell));
+}
 .ymonth {
   display: grid;
   grid-template-columns: var(--y-label) repeat(31, minmax(var(--y-cell), 1fr));
@@ -337,5 +340,5 @@ h1, h2, h3 { margin: 0; }
   .mweek .bar { font-size: 11px; padding: 0 3px; }
 }
 
-.ymonth .bar { height: calc(var(--y-lane) - 3px); align-self: center; }
+.ymonth .bar { height: calc(var(--y-lane) - 3px); align-self: center; font-size: var(--y-font, 12px); }
 .mweek .bar, .mweek .chip { height: calc(var(--m-lane) - 2px); align-self: center; }
